@@ -8,14 +8,16 @@ class DemandeService
     private CreneauDao $creneauDao;
     private DemandeDao $demandeDao;
 
-    public function __construct(PDO $pdo)
-    {
+    public function __construct(
+        PDO $pdo,
+        CreneauDao $creneauDao,
+        DemandeDao $demandeDao
+    ) {
         $this->pdo = $pdo;
-
-        $this->creneauDao = new CreneauDao($pdo);
-
-        $this->demandeDao = new DemandeDao($pdo);
+        $this->creneauDao = $creneauDao;
+        $this->demandeDao = $demandeDao;
     }
+
     public function creerDemande(string $creneauId, bool $rappels): int
     {
         $this->pdo->beginTransaction();

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-class CabinetDAO
+class CabinetDao
 {
     private PDO $pdo;
     public function __construct(PDO $pdo)
@@ -14,7 +14,7 @@ class CabinetDAO
         $sql = "SELECT * FROM cabinet";
         return $this->pdo->query($sql)->fetchAll();
     }
-    public function findById(string $id): array
+    public function findById(string $id): ?array
     {
         if (trim($id) === '') {
             throw new InvalidArgumentException("L'identifiant du cabinet est obligatoire");
