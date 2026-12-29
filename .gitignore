@@ -2,3 +2,4 @@
 /vendor/
 /docs/preuves/*.sql
 /config/local.php
+.env.test
