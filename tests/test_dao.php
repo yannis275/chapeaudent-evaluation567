@@ -156,6 +156,22 @@ test("Modifier le statut d'une demande", function () use ($pdo): void {
     resetTestData($pdo);
 });
 
+test('Refuser une transition depuis une demande annulée', function () use ($pdo): void {
+    resetTestData($pdo);
+    prepareTestSlot($pdo, 'test-update-refuse');
+
+    $demandeDao = new DemandeDao($pdo);
+    $demandeId = $demandeDao->create('test-update-refuse', true);
+
+    $demandeDao->updateStatus($demandeId, 'annule');
+
+    $resultat = $demandeDao->updateStatus($demandeId, 'confirme');
+
+    expectSame(false, $resultat);
+
+    resetTestData($pdo);
+});
+
 test('Supprimer une demande', function () use ($pdo): void {
     resetTestData($pdo);
     prepareTestSlot($pdo, 'test-delete');

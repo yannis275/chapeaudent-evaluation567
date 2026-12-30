@@ -87,16 +87,26 @@ class DemandeDao
         if ($id <= 0) {
             throw new InvalidArgumentException('Identifiant invalide');
         }
-        if (!in_array($statut, ['en_attente', 'confirme', 'annule'], true)) {
+
+        if (!in_array($statut, ['confirme', 'annule'], true)) {
             throw new InvalidArgumentException('Statut invalide');
         }
-        $sql = "UPDATE demande SET statut = :statut WHERE id = :id";
+
+        $sql = "UPDATE demande SET statut = :nouveau_statut WHERE id = :id
+        AND (
+            (statut = 'en_attente' AND :statut_confirme = 'confirme')
+            OR
+            (statut IN ('en_attente', 'confirme') AND :statut_annule = 'annule')
+        )";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
-            'statut' => $statut,
-            'id' => $id
+            'nouveau_statut' => $statut,
+            'id' => $id,
+            'statut_confirme' => $statut,
+            'statut_annule' => $statut
         ]);
+
         return $stmt->rowCount() === 1;
     }
 
