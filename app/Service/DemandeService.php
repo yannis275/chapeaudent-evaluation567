@@ -37,4 +37,15 @@ class DemandeService
             throw $e;
         }
     }
+
+    public static function transitionAutorisee(string $statutActuel, string $nouveauStatut): bool
+    {
+        $transition = [
+            'en_attente' => ['confirme', 'annule'],
+            'confirme' => ['annule'],
+            'annule' => []
+        ];
+
+        return in_array($nouveauStatut, $transition[$statutActuel] ?? [], true);
+    }
 }
