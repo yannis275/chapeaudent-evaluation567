@@ -179,9 +179,25 @@ test('Supprimer une demande', function () use ($pdo): void {
     $demandeDao = new DemandeDao($pdo);
     $demandeId = $demandeDao->create('test-delete', true);
 
+    $demandeDao->updateStatus($demandeId, 'annule');
+
     $resultat = $demandeDao->delete($demandeId);
 
     expectTrue($resultat);
+
+    resetTestData($pdo);
+});
+
+test("Refuser la suppression d'une demande non annulée", function () use ($pdo): void {
+    resetTestData($pdo);
+    prepareTestSlot($pdo, 'test-delete-refuse');
+
+    $demandeDao = new DemandeDao($pdo);
+    $demandeId = $demandeDao->create('test-delete-refuse', true);
+
+    $resultat = $demandeDao->delete($demandeId);
+
+    expectSame(false, $resultat);
 
     resetTestData($pdo);
 });

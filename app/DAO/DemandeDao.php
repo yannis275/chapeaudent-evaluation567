@@ -115,7 +115,8 @@ class DemandeDao
         if ($id <= 0) {
             throw new InvalidArgumentException('Identifiant invalide');
         }
-        $sql = "DELETE FROM demande WHERE id = :id";
+
+        $sql = "DELETE FROM demande WHERE id = :id AND statut = 'annule'";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
