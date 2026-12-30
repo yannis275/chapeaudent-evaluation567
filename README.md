@@ -23,15 +23,15 @@ Remplacer les champs ci-dessous ; ce n’est pas un rapport déjà exécuté.
 - Rôle et responsabilités des classes : "CabinetDao", "CreneauDao" et "DemandeDao" regroupent les opérations de lecture et d'écriture en base. "DemandeService" coordonne les opérations nécessaires pour créer une demande et réserver un créneau 
 - Stratégie de concurrence/rollback et même connexion PDO : réservation conditionnelle du créneau avec 'disponible = 1', dans une transaction. Validation par le nombre de lignes modifiées. En cas d'erreur, rollback annule la transaction et revient à l'état initial de la base de données. Le service et les DAO doivent utiliser la même instance PDO
 - Transitions de statut : les statuts autorisés sont 'en_attente', 'confirme' et 'annule'. La méthode 'updateStatus()' permet de modifier le statut après validation de cette liste.
-- Écarts nécessaires entre HTML statique et formulaires PHP : …
+- Écarts nécessaires entre HTML statique et formulaires PHP : J’ai repris les pages HTML statiques pour les intégrer dans les vues PHP, les formulaires doivent encore être reliés aux contrôleurs pour traiter les données saisies et effectuer les actions correspondantes
 
 ## Qualité et tests
 
 - Commande de syntaxe : Vérification de la syntaxe PHP avec la commande 'php -l' sur les fichiers concernés
-- Commande des unitaires et intégration : Commande éxécutée : '& "C:\tools\php85\php.exe" tests/run.php'. Résultat : 14 tests exécutés, 0 échec.
+- Commande des unitaires et intégration : Commande éxécutée : '& "C:\tools\php85\php.exe" tests/run.php'. Résultat : 20 tests exécutés, 0 échec.
 - Base d’intégration distincte et nettoyage : Les tests DAO utilisent une base dédiée nommée 'chapeaudent_test', configurée dans '.env.test' (non versionné). Les tests réinitialisent uniquement les données des créneaux de test et préservent les demandes historiques
-- Résultats réels et recette : Les 14 tests d'intégration DAO sont passés avec succès. Une capture du résultat est disponible dans 'docs/preuves/tests-dao.png'.  Les tests unitaires métier et la recette complète de l'application web n'ont pas encore été réalisés
-- Incident, diagnostic et retest : J'ai rencontré une erreur de droits d'accès à la base 'chapeaudent_test' avec le compte 'chapeaudent_app'. J'ai vérifié le compte administrateur utilisé, accordé les droits nécessaires sur la base de test, puis relancé les tests. Le résultat final était de 14 tests réussis et 0 échec
+- Résultats réels et recette : Les 20 tests d'intégration DAO sont passés avec succès. Une capture du résultat est disponible dans 'docs/preuves/tests-dao.png' et 'docs/preuves/tests-complets.png' 
+- Incident, diagnostic et retest : J'ai rencontré une erreur de droits d'accès à la base 'chapeaudent_test' avec le compte 'chapeaudent_app'. J'ai vérifié le compte administrateur utilisé, accordé les droits nécessaires sur la base de test, puis relancé les tests. Le résultat final était de 20 tests réussis et 0 échec
 
 ## Sécurité et limites
 
@@ -43,7 +43,7 @@ Remplacer les champs ci-dessous ; ce n’est pas un rapport déjà exécuté.
 
 ## Suivi et veille
 
-- Jalons et commits : …
+- Jalons et commits : J'ai organisé mon travail en plusieurs commits pour suivre les étapes du projet : initialisation de la structure et de la base de données, validation des contraintes SQL, sauvegarde et restauration, création des DAO et des services, ajout des tests d'intégration et métier, documentation des tests, sécurisation des transitions de statut et de la suppression des demandes, puis ajout des vues PHP et du contrôleur
 - Source SQL officielle, date et décision : …
 - Source NoSQL officielle ou éditeur, date et comparaison : …
 - Méthode de suivi et fréquence : …
